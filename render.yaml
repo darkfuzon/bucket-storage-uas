@@ -1,0 +1,14 @@
+# Render Blueprint — deploy gratis (Free tier)
+# https://render.com/docs/free
+
+services:
+  - type: web
+    name: bucket-storage-uas
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run seed
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
